@@ -1,0 +1,291 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pocket India — States & Travel Guides</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700,900&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-color: #ff6b35;
+      --secondary-color: #004e89;
+      --accent-color: #f77f00;
+      --dark-bg: #1a1a2e;
+      --light-bg: #f8f9fa;
+    }
+    
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--light-bg);
+    }
+    
+    .hero {
+      background: linear-gradient(135deg, var(--secondary-color) 0%, var(--primary-color) 100%);
+      padding: 80px 0;
+      color: white;
+    }
+    
+    .hero h1 {
+      font-weight: 900;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    .search-row input {
+      border-radius: 25px 0 0 25px;
+      border: none;
+      padding: 12px 20px;
+    }
+    
+    .search-row button {
+      border-radius: 0 25px 25px 0;
+      background: var(--accent-color);
+      border: none;
+      padding: 12px 30px;
+      font-weight: bold;
+    }
+    
+    .search-row button:hover {
+      background: #d66d00;
+    }
+    
+    .state-card {
+      background: white;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .state-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary-color);
+      box-shadow: 0 8px 20px rgba(255,107,53,0.3);
+    }
+    
+    .state-card a {
+      text-decoration: none;
+      color: var(--secondary-color);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+    
+    .state-card:hover a {
+      color: var(--primary-color);
+    }
+    
+    h2.section-title {
+      color: var(--primary-color);
+      font-weight: 800;
+      position: relative;
+      padding-bottom: 15px;
+    }
+    
+    h2.section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: var(--accent-color);
+      border-radius: 2px;
+    }
+    
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+    
+    .carousel-item img {
+      height: 400px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+    
+    .carousel-caption {
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  {% include 'header.html' %}
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero text-center text-light py-5" style="background:url('{% static 'assets/images/india-bg.jpg' %}') center/cover no-repeat;">
+    <div class="container">
+      <h1 class="display-4 fw-bold" style="color: #ff6b35;">Discover India — One State at a Time</h1>
+      <p class="lead mb-4">Your pocket guide to attractions, food, maps, and local culture across Indian states.</p>
+      <div class="d-flex justify-content-center align-items-center gap-2 search-row">
+        <input class="form-control w-50" placeholder="Search state (e.g., Goa, Punjab)" aria-label="Search states">
+        <button class="btn btn-outline-light">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ALL STATES SECTION ===== -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="mb-5 fw-bold text-center section-title">All States & Union Territories</h2>
+      <div class="states-grid row row-cols-1 row-cols-md-4 g-4" id="statesGrid">
+        <div class="col"><div class="state-card"><a href="/states/andaman-nicobar.html"><i class="fas fa-map-marker-alt"></i> Andaman & Nicobar</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/andhra-pradesh.html"><i class="fas fa-map-marker-alt"></i> Andhra Pradesh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/arunachal-pradesh.html"><i class="fas fa-map-marker-alt"></i> Arunachal Pradesh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/assam.html"><i class="fas fa-map-marker-alt"></i> Assam</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/bihar.html"><i class="fas fa-map-marker-alt"></i> Bihar</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/chandigarh.html"><i class="fas fa-map-marker-alt"></i> Chandigarh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/chhattisgarh.html"><i class="fas fa-map-marker-alt"></i> Chhattisgarh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/delhi.html"><i class="fas fa-map-marker-alt"></i> Delhi</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/goa.html"><i class="fas fa-map-marker-alt"></i> Goa</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/gujarat.html"><i class="fas fa-map-marker-alt"></i> Gujarat</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/haryana.html"><i class="fas fa-map-marker-alt"></i> Haryana</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/himachal-pradesh.html"><i class="fas fa-map-marker-alt"></i> Himachal Pradesh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/jammu-kashmir.html"><i class="fas fa-map-marker-alt"></i> Jammu & Kashmir</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/jharkhand.html"><i class="fas fa-map-marker-alt"></i> Jharkhand</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/karnataka.html"><i class="fas fa-map-marker-alt"></i> Karnataka</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/kerala.html"><i class="fas fa-map-marker-alt"></i> Kerala</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/ladakh.html"><i class="fas fa-map-marker-alt"></i> Ladakh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/madhya-pradesh.html"><i class="fas fa-map-marker-alt"></i> Madhya Pradesh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/maharashtra.html"><i class="fas fa-map-marker-alt"></i> Maharashtra</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/manipur.html"><i class="fas fa-map-marker-alt"></i> Manipur</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/meghalaya.html"><i class="fas fa-map-marker-alt"></i> Meghalaya</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/mizoram.html"><i class="fas fa-map-marker-alt"></i> Mizoram</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/nagaland.html"><i class="fas fa-map-marker-alt"></i> Nagaland</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/odisha.html"><i class="fas fa-map-marker-alt"></i> Odisha</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/puducherry.html"><i class="fas fa-map-marker-alt"></i> Puducherry</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/punjab.html"><i class="fas fa-map-marker-alt"></i> Punjab</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/rajasthan.html"><i class="fas fa-map-marker-alt"></i> Rajasthan</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/sikkim.html"><i class="fas fa-map-marker-alt"></i> Sikkim</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/tamil-nadu.html"><i class="fas fa-map-marker-alt"></i> Tamil Nadu</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/telangana.html"><i class="fas fa-map-marker-alt"></i> Telangana</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/tripura.html"><i class="fas fa-map-marker-alt"></i> Tripura</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/uttar-pradesh.html"><i class="fas fa-map-marker-alt"></i> Uttar Pradesh</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/uttarakhand.html"><i class="fas fa-map-marker-alt"></i> Uttarakhand</a></div></div>
+        <div class="col"><div class="state-card"><a href="/states/west-bengal.html"><i class="fas fa-map-marker-alt"></i> West Bengal</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG / CAROUSEL SECTION (from 1st index.html) ===== -->
+  <div class="container mt-5">
+    <h2 class="mb-5 text-center fw-bold section-title">Explore Our Blog Posts</h2>
+    <div id="carouselExampleCaptions" class="carousel slide">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="{% static 'assets/images/nature.jpg' %}" class="d-block w-100 rounded" alt="Nature">
+          <div class="carousel-caption"><h3>NATURE</h3></div>
+        </div>
+        <div class="carousel-item">
+          <img src="{% static 'assets/images/travel.jpg' %}" class="d-block w-100 rounded" alt="Travel">
+          <div class="carousel-caption"><h3>TRAVEL</h3></div>
+        </div>
+        <div class="carousel-item">
+          <img src="{% static 'assets/images/tech.jpg' %}" class="d-block w-100 rounded" alt="Technology">
+          <div class="carousel-caption"><h3>TECHNOLOGY</h3></div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleCaptions" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== RECENT POSTS SECTION ===== -->
+  {% if top_posts %}
+  <section class="blog-posts my-5">
+    <div class="container">
+      <h3 class="mb-5 fw-bold section-title">Recent Blog Posts</h3>
+      <div class="row">
+        {% for post in top_posts|slice:"0:6" %}
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm h-100">
+            <img src="{{ media_url }}{{ post.image }}" class="card-img-top" alt="{{ post.postname }}">
+            <div class="card-body">
+              <a href="{% url 'post' post.id %}" class="text-decoration-none text-dark">
+                <h5>{{ post.postname }}</h5>
+              </a>
+              <p class="small text-muted">{{ post.time }}</p>
+              <p>{{ post.content|slice:"0:100" }}...</p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% include 'footer.html' %}
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-HoA2A6RFBj+HkOaXwoW2eHx8Rj2nA6T9t1UaiS+W+2XfG/kX3A2jM5Yw4l6ZZIuf"
+    crossorigin="anonymous"></script>
+
+  <script>
+    // Search functionality
+    document.querySelector('.search-row button').addEventListener('click', function() {
+      const searchInput = document.querySelector('.search-row input').value.toLowerCase();
+      const stateCards = document.querySelectorAll('.state-card');
+      
+      stateCards.forEach(card => {
+        const stateName = card.textContent.toLowerCase();
+        const col = card.closest('.col');
+        
+        if (stateName.includes(searchInput)) {
+          col.style.display = 'block';
+        } else {
+          col.style.display = 'none';
+        }
+      });
+    });
+    
+    // Search on Enter key
+    document.querySelector('.search-row input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        document.querySelector('.search-row button').click();
+      }
+    });
+    
+    // Clear search on input clear
+    document.querySelector('.search-row input').addEventListener('input', function(e) {
+      if (e.target.value === '') {
+        document.querySelectorAll('.state-card').forEach(card => {
+          card.closest('.col').style.display = 'block';
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Blog - Pocket India</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'assets/css/styles.css' %}">
+</head>
+<body>
+
+{% include 'header.html' %}
+
+<div class="container my-5">
+  <h1 class="mb-4">Blog Posts</h1>
+  
+  {% if user.is_authenticated %}
+    <div class="mb-4">
+      <a href="/create" class="btn btn-primary"><i class="fas fa-plus"></i> Create New Post</a>
+    </div>
+  {% endif %}
+
+  <div class="row">
+    {% if posts %}
+      {% for post in posts %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          {% if post.image %}
+          <img src="{{ media_url }}{{ post.image }}" class="card-img-top" alt="{{ post.postname }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ post.postname }}</h5>
+            <p class="card-text">{{ post.content|slice:"0:150" }}...</p>
+            <p class="text-muted small">{{ post.time }}</p>
+            <a href="{% url 'post' post.id %}" class="btn btn-sm btn-outline-primary">Read More</a>
+          </div>
+          <div class="card-footer">
+            <small class="text-muted">
+              <i class="fas fa-heart"></i> {{ post.likes }} likes
+            </small>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i> No blog posts yet. 
+          {% if user.is_authenticated %}
+            <a href="/create">Create the first post!</a>
+          {% else %}
+            <a href="/login.html">Login</a> to create posts.
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if top_posts %}
+  <hr class="my-5">
+  <h2 class="mb-4">Top Posts</h2>
+  <div class="row">
+    {% for post in top_posts|slice:"0:6" %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100">
+        {% if post.image %}
+        <img src="{{ media_url }}{{ post.image }}" class="card-img-top" alt="{{ post.postname }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ post.postname }}</h5>
+          <p class="card-text">{{ post.content|slice:"0:100" }}...</p>
+          <a href="{% url 'post' post.id %}" class="btn btn-sm btn-outline-primary">Read More</a>
+        </div>
+        <div class="card-footer">
+          <small class="text-muted">
+            <i class="fas fa-heart"></i> {{ post.likes }} likes
+          </small>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+
+{% include 'footer.html' %}
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

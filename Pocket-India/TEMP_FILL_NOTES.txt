@@ -1,0 +1,16 @@
+Patch plan: replace empty <p></p> in selected state files with concise attraction descriptions to fill space:
+- delhi.html: India Gate, Jama Masjid
+- andhra-pradesh.html: all five attraction items
+- karnataka.html: 4 attractions
+- kerala.html: 4 attractions
+- goa.html: 4 attractions
+- maharashtra.html: 3 attractions
+- gujarat.html: 4 attractions
+- rajasthan.html: 5 attractions
+- odisha.html: 3 attractions
+- bihar.html: 4 attractions
+- chhattisgarh.html: 4 attractions
+- madhya-pradesh.html: 3 attractions
+- uttar-pradesh.html: 3 attractions
+
+If this is OK, I'll apply the patch now.

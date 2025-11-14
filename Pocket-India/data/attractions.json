@@ -1,0 +1,20 @@
+{
+  "west-bengal": [
+    { "name": "Victoria Memorial", "lat": 22.5448, "lon": 88.3426 },
+    { "name": "Howrah Bridge", "lat": 22.5848, "lon": 88.3461 },
+    { "name": "Sundarbans National Park", "lat": 21.9497, "lon": 88.8788 },
+    { "name": "Darjeeling", "lat": 27.0360, "lon": 88.2627 }
+  ],
+  "uttar-pradesh": [
+    { "name": "Taj Mahal", "lat": 27.1751, "lon": 78.0421 },
+    { "name": "Varanasi Ghats", "lat": 25.3176, "lon": 82.9739 }
+  ],
+  "telangana": [
+    { "name": "Charminar", "lat": 17.3616, "lon": 78.4747 },
+    { "name": "Golconda Fort", "lat": 17.3833, "lon": 78.4011 }
+  ],
+  "uttara-khand": [
+    { "name": "Rishikesh", "lat": 30.0869, "lon": 78.2676 },
+    { "name": "Nainital", "lat": 29.3919, "lon": 79.4542 }
+  ]
+}
